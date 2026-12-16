@@ -1,0 +1,20 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren(['displayName', 'email', 'createdAt', 'updatedAt', 'termsVersion', 'consentAt'])",
+        "displayName": { ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 40" },
+        "email": { ".validate": "newData.isString() && newData.val() === auth.token.email" },
+        "createdAt": { ".validate": "newData.isNumber() && newData.val() === now" },
+        "updatedAt": { ".validate": "newData.isNumber() && newData.val() === now" },
+        "consentAt": { ".validate": "newData.isNumber() && newData.val() === now" },
+        "termsVersion": { ".validate": "newData.val() === 'development-2026-12'" },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}
