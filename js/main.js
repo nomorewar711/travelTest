@@ -51,3 +51,26 @@ document.querySelector('#quick-form').addEventListener('submit', event => {
 });
 document.querySelector('#close-dialog').addEventListener('click', () => dialog.close());
 document.querySelector('#confirm-dialog').addEventListener('click', () => dialog.close());
+
+const accountDialog = document.querySelector('#account-dialog');
+document.querySelectorAll('[data-account]').forEach(button => {
+  button.addEventListener('click', () => {
+    closeMenu();
+    document.querySelector('#account-title').textContent = `${button.dataset.account} 기능을 준비하고 있어요`;
+    accountDialog.showModal();
+  });
+});
+document.querySelector('#close-account').addEventListener('click', () => accountDialog.close());
+document.querySelector('#confirm-account').addEventListener('click', () => accountDialog.close());
+
+const backToTop = document.querySelector('#back-to-top');
+function updateBackToTop() {
+  backToTop.hidden = window.scrollY <= 0;
+}
+window.addEventListener('scroll', updateBackToTop, { passive: true });
+updateBackToTop();
+backToTop.addEventListener('click', () => {
+  // 부드러운 스크롤 설정과 관계없이 즉시 맨 위로 이동한다.
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  document.querySelector('.brand').focus({ preventScroll: true });
+});

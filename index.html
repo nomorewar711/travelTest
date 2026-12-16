@@ -18,6 +18,11 @@
       <nav id="navigation" aria-label="주 메뉴">
         <a class="active" href="#main" aria-current="page">홈</a><a href="#services">서비스 안내</a><a href="#how-it-works">이용 방법</a><a href="#notice">공지사항</a>
         <button class="nav-book" data-open-booking>예약 시작 <span aria-hidden="true">↗</span></button>
+        <div class="account-actions" aria-label="계정 메뉴">
+          <button type="button" data-account="회원가입">회원가입</button>
+          <button type="button" class="login-button" data-account="로그인">로그인</button>
+          <button type="button" data-account="관리자">관리자</button>
+        </div>
       </nav>
     </div>
   </header>
@@ -60,6 +65,8 @@
     <section class="container closing"><span aria-hidden="true">✳</span><div><h2>당신의 다음 순간을 기다립니다.</h2><p>일정에 작은 여유를 더해보세요.</p></div><button class="button primary" data-open-booking>예약 준비하기 <span aria-hidden="true">↗</span></button></section>
   </main>
   <footer class="footer container"><div><a class="brand" href="index.html">moment<span class="brand-dot">•</span></a><p>일상에 여유를 더하는 예약.</p></div><p>© <span id="year">2026</span> moment. All rights reserved.</p><a href="#main">맨 위로 ↑</a></footer>
+  <button type="button" id="back-to-top" class="back-to-top" aria-label="페이지 맨 위로 이동" hidden>↑</button>
+  <dialog id="account-dialog" aria-labelledby="account-title"><div class="dialog-header"><span class="mini-label">ACCOUNT</span><button type="button" id="close-account" aria-label="계정 안내 닫기">×</button></div><h2 id="account-title"></h2><p>회원가입과 로그인, 관리자 기능은 Firebase 인증 연결 후 제공됩니다.</p><p class="dialog-help">현재는 계정 정보를 입력하거나 저장하지 않습니다.</p><button type="button" class="button primary" id="confirm-account">확인했어요</button></dialog>
   <dialog id="booking-dialog" aria-labelledby="dialog-title"><div class="dialog-header"><span class="mini-label">RESERVATION PREVIEW</span><button id="close-dialog" aria-label="안내 닫기">×</button></div><h2 id="dialog-title">예약 서비스를 준비하고 있어요</h2><p id="selection-summary"></p><p>현재는 화면 미리보기 단계입니다. 실제 예약 가능 시간 확인과 예약 접수는 Firebase 연동 후 제공됩니다.</p><p class="dialog-help">선택한 내용은 예약으로 접수되거나 저장되지 않습니다.</p><button class="button primary" id="confirm-dialog">확인했어요</button></dialog>
 </body>
 </html>
